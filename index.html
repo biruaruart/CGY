@@ -416,7 +416,7 @@ function renderGrid(cat){
   document.getElementById('grid').innerHTML = shown.map((w,i) => {
     const thumb = 'thumbs/' + w.file.replace(/\.\w+$/, '.jpg');
     const cap = [T(CATEGORIES[w.cat]), w.client].filter(Boolean).join('・');
-    return `<button class="tile" onclick="openLB(${i})"><img src="${thumb}" width="${w.w}" height="${w.h}" loading="lazy" alt="${esc(cap)}"><span class="cap">${esc(cap)}</span></button>`;
+    return `<button class="tile" onclick="openLB(${i})"><img src="${thumb}" ${w.w ? `width="${w.w}" height="${w.h}"` : ''} loading="lazy" alt="${esc(cap)}" onerror="this.onerror=null;this.src='${esc(w.file)}'"><span class="cap">${esc(cap)}</span></button>`;
   }).join('');
 }
 
