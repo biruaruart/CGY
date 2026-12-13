@@ -20,7 +20,7 @@ const SITE = {
 
   // 排程表：貼上 Google 試算表「發布到網路」的 CSV 網址
   // 留空的話會顯示下面 QUEUE_SAMPLE 的範例資料
-  queueCsvUrl: '',
+  queueCsvUrl: 'https://docs.google.com/spreadsheets/d/19LRborKxmRu-HKRAbmgRLcGyyAk9Uh6b8J5d0U4FCng/edit?usp=sharing',
 };
 
 /* ── 作品分類 ── */
@@ -29,7 +29,7 @@ const CATEGORIES = {
   light:        { zh: '小品', en: 'Light Illust' },
   doodle:       { zh: '塗鴉', en: 'Doodle' },
   surprise:     { zh: '驚喜包', en: 'Surprise Box' },
-  others:       { zh: 'Q版・立繪', en: 'Chibi & Ref' },
+  others:       { zh: '其他項目', en: 'Chibi & Ref' },
 };
 
 /* ── 作品列表 ──
@@ -121,7 +121,7 @@ const PRICES = [
     name: { zh: '驚喜包', en: 'Surprise Box' },
     note: { zh: '完全交由比魯自由發揮，無法修改。作畫時間約 2 週～1 個月', en: 'Full creative freedom, no revisions. TAT approx. 2 weeks–1 month' },
     items: [
-      [{ zh: '書籤', en: 'Bookmark' }, 1500, 75],
+      [{ zh: '書籤', en: 'Bookmark' }, 1800, 75],
       [{ zh: '花與時分', en: 'Floral & Time' }, 2800, 110],
       [{ zh: '塔羅牌・新藝術系列', en: 'Tarot / Art Nouveau' }, 3500, 140],
     ],
