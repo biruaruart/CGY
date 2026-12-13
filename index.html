@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biru ・ Illustration & Commission</title>
+<meta name="description" content="Biru 比魯｜厚塗油畫感插畫・委託資訊、價目、規則與排程">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4eee3; --paper2:#ece4d5; --card:#faf6ee;
+  --ink:#2c2620; --dim:#7b705f; --line:#dbcfbb;
+  --teal:#2a6b64; --orange:#c3552e;
+  --side:270px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);color:var(--ink);
+  font-family:'Noto Sans TC',sans-serif;font-size:15px;line-height:1.75;
+  /* 細微紙紋 */
+  background-image:radial-gradient(rgba(120,95,60,.05) 1px,transparent 1px);
+  background-size:4px 4px;
+}
+a{color:inherit}
+body.en .zh{display:none!important}
+body:not(.en) .en{display:none!important}
+
+/* ── 左側欄 ── */
+.side{
+  position:fixed;inset:0 auto 0 0;width:var(--side);
+  padding:40px 30px 30px;display:flex;flex-direction:column;
+  overflow-y:auto;
+}
+.logo{font-family:'Cinzel',serif;font-weight:700;font-size:52px;line-height:.95;letter-spacing:.04em;color:var(--ink);text-decoration:none;display:block}
+.logo small{display:block;font-size:15px;letter-spacing:.32em;color:var(--orange);margin-top:8px;font-weight:500}
+.tagline{font-size:13px;color:var(--dim);margin:18px 0 16px;line-height:1.6}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:12px;padding:4px 12px 4px 10px;border:1px solid var(--line);border-radius:99px;background:var(--card);width:fit-content}
+.status i{width:8px;height:8px;border-radius:50%;background:#4f9a5c;box-shadow:0 0 0 3px rgba(79,154,92,.18)}
+.status.waitlist i{background:#d39a2c;box-shadow:0 0 0 3px rgba(211,154,44,.2)}
+.status.closed i{background:#b34a3a;box-shadow:0 0 0 3px rgba(179,74,58,.18)}
+.status-note{font-size:12px;color:var(--dim);margin-top:6px}
+
+nav{margin-top:28px}
+.nav-h{font-family:'Cinzel',serif;font-size:11px;letter-spacing:.25em;color:var(--dim);margin:20px 0 6px}
+nav a{display:block;text-decoration:none;font-size:15.5px;padding:3px 0;color:var(--teal);transition:color .15s,padding .15s}
+nav a:hover{color:var(--orange);padding-left:4px}
+nav a.on{color:var(--ink);font-weight:500}
+nav a.on::before{content:'';display:inline-block;width:12px;height:2px;background:var(--orange);vertical-align:middle;margin-right:8px}
+
+.side-foot{margin-top:auto;padding-top:28px}
+.mail{font-size:13px;color:var(--dim);text-decoration:none;display:block;margin-bottom:12px}
+.mail:hover{color:var(--orange)}
+.socials{display:flex;gap:8px;flex-wrap:wrap}
+.socials a{width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;text-decoration:none;transition:background .15s,transform .15s}
+.socials a:hover{background:var(--orange);transform:translateY(-2px)}
+.socials svg{width:16px;height:16px;fill:currentColor}
+.lang{margin-top:16px;background:none;border:1px solid var(--line);color:var(--dim);font:12px 'Cinzel',serif;letter-spacing:.12em;padding:4px 12px;cursor:pointer;border-radius:3px}
+.lang:hover{border-color:var(--teal);color:var(--teal)}
+
+/* ── 主區 ── */
+main{margin-left:var(--side);padding:20px 20px 60px 0;min-height:100vh}
+.view{display:none;animation:fade .35s ease}
+.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* 瀑布流 */
+.grid{column-count:3;column-gap:12px}
+.tile{break-inside:avoid;margin-bottom:12px;cursor:zoom-in;position:relative;display:block;width:100%;border:0;padding:0;background:var(--paper2);overflow:hidden;border-radius:2px}
+.tile img{display:block;width:100%;height:auto;transition:transform .5s ease,filter .3s}
+.tile:hover img{transform:scale(1.025)}
+.tile .cap{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 9px;font-size:12px;color:#fff;text-align:left;
+  background:linear-gradient(transparent,rgba(30,22,15,.72));opacity:0;transition:opacity .25s}
+.tile:hover .cap,.tile:focus-visible .cap{opacity:1}
+
+/* 文字頁 */
+.page{max-width:780px;padding:24px 20px 0 8px}
+.eyebrow{font-family:'Cinzel',serif;font-size:12px;letter-spacing:.3em;color:var(--orange)}
+h1{font-family:'Noto Serif TC',serif;font-size:32px;font-weight:700;margin:4px 0 6px;letter-spacing:.04em}
+.lead{color:var(--dim);margin-bottom:30px}
+h2{font-family:'Noto Serif TC',serif;font-size:20px;margin:38px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:10px}
+h2 .en-sub{font-family:'Cinzel',serif;font-size:11px;letter-spacing:.2em;color:var(--dim);font-weight:500}
+.page p{margin:8px 0}
+.page b,.hl{color:var(--orange);font-weight:500}
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:18px 22px;margin:12px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.list{list-style:none}
+.list li{padding:5px 0 5px 26px;position:relative;border-bottom:1px dashed var(--line)}
+.list li:last-child{border:0}
+.list.yes li::before,.list.no li::before{position:absolute;left:2px;font-weight:700}
+.list.yes li::before{content:'✓';color:var(--teal)}
+.list.no li::before{content:'✕';color:var(--orange)}
+.list small{color:var(--dim);display:block;font-size:12px}
+.card-h{font-weight:500;margin-bottom:6px}
+
+/* 價目 */
+.price-block{margin-bottom:14px}
+.price-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.price-head h3{font-family:'Noto Serif TC',serif;font-size:18px}
+.price-head span{font-size:12px;color:var(--dim)}
+.prow{display:flex;align-items:baseline;gap:10px;padding:6px 0}
+.prow .dots{flex:1;border-bottom:1px dotted #c9bba3;transform:translateY(-4px)}
+.prow .amt{font-family:'Cinzel',serif;font-weight:500;white-space:nowrap}
+.cur-switch{display:inline-flex;border:1px solid var(--line);border-radius:3px;overflow:hidden;margin-bottom:16px}
+.cur-switch button{border:0;background:none;padding:5px 14px;font:12px 'Cinzel',serif;letter-spacing:.1em;cursor:pointer;color:var(--dim)}
+.cur-switch button.on{background:var(--teal);color:#fff}
+
+/* 流程 */
+.steps{counter-reset:s;list-style:none}
+.steps li{position:relative;padding:0 0 22px 58px}
+.steps li::before{counter-increment:s;content:counter(s,decimal-leading-zero);position:absolute;left:0;top:-2px;font:600 22px 'Cinzel',serif;color:var(--orange)}
+.steps li::after{content:'';position:absolute;left:14px;top:34px;bottom:4px;width:1px;background:var(--line)}
+.steps li:last-child::after{display:none}
+.steps h4{font-size:16px;font-weight:500;margin-bottom:2px}
+.note{border-left:3px solid var(--orange);background:var(--card);padding:12px 16px;margin:12px 0;font-size:14px}
+pre.tpl{white-space:pre-wrap;font-family:inherit;font-size:13.5px;background:var(--paper2);padding:14px 16px;border-radius:3px;margin-top:8px;color:#4a4136}
+.copy{float:right;border:1px solid var(--teal);background:none;color:var(--teal);font-size:12px;padding:2px 10px;border-radius:3px;cursor:pointer}
+.copy:hover{background:var(--teal);color:#fff}
+.btn{display:inline-block;background:var(--orange);color:#fff;text-decoration:none;padding:9px 20px;border-radius:3px;font-weight:500;margin-top:6px}
+.btn:hover{background:#a8471f}
+
+/* 排程 */
+.q-sum{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.q-sum div{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:8px 16px;font-size:13px;color:var(--dim)}
+.q-sum b{font-family:'Cinzel',serif;font-size:20px;color:var(--ink);margin-right:4px}
+.qrow{display:grid;grid-template-columns:32px 1.1fr 1.4fr 1.6fr 80px;align-items:center;gap:12px;padding:13px 16px;background:var(--card);border:1px solid var(--line);border-radius:4px;margin-bottom:8px}
+.qrow .no{font-family:'Cinzel',serif;color:var(--dim)}
+.qrow .who{font-weight:500}
+.qrow .what{color:var(--dim);font-size:14px}
+.qrow .when{text-align:right;font-family:'Cinzel',serif;font-size:13px;color:var(--dim)}
+.qrow.done{opacity:.55}
+.track{display:flex;align-items:center;gap:4px}
+.track i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.track i.on{background:var(--teal)}
+.track i.now{background:var(--orange)}
+.track span{font-size:12px;margin-left:8px;white-space:nowrap;min-width:3.5em}
+.q-head{display:grid;grid-template-columns:32px 1.1fr 1.4fr 1.6fr 80px;gap:12px;padding:0 16px 6px;font-size:11px;letter-spacing:.15em;color:var(--dim);font-family:'Cinzel',serif}
+.q-head div:last-child{text-align:right}
+.q-msg{color:var(--dim);font-size:13px;margin-top:14px}
+
+/* Lightbox */
+.lb{position:fixed;inset:0;background:rgba(30,24,18,.97);backdrop-filter:blur(4px);display:none;z-index:50;align-items:center;justify-content:center;flex-direction:column;padding:20px}
+.lb.on{display:flex}
+.lb img{max-width:min(92vw,1400px);max-height:80vh;object-fit:contain;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+.lb-info{color:#efe6d6;margin-top:14px;text-align:center;font-size:13px}
+.lb-info .tags{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.lb-info .tags span{border:1px solid rgba(239,230,214,.3);padding:1px 9px;border-radius:99px;font-size:12px}
+.lb-btn{position:absolute;background:none;border:0;color:#efe6d6;font-size:34px;cursor:pointer;padding:14px;opacity:.7}
+.lb-btn:hover{opacity:1}
+.lb-prev{left:8px;top:50%;transform:translateY(-50%)}
+.lb-next{right:8px;top:50%;transform:translateY(-50%)}
+.lb-close{top:6px;right:10px;font-size:28px}
+
+/* 手機 */
+.topbar{display:none}
+@media (max-width:1180px){.grid{column-count:2}}
+@media (max-width:860px){
+  .side{position:fixed;inset:0;width:100%;z-index:40;background:var(--paper);transform:translateY(-100%);transition:transform .3s ease;padding-top:76px}
+  body.menu .side{transform:none}
+  .side .logo,.side .tagline{display:none}
+  .topbar{display:flex;position:sticky;top:0;z-index:45;align-items:center;justify-content:space-between;padding:12px 16px;background:rgba(244,238,227,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .topbar .logo{font-size:28px}
+  .topbar .logo small{display:none}
+  .burger{background:none;border:1px solid var(--line);border-radius:3px;padding:6px 12px;font-size:13px;color:var(--ink);cursor:pointer}
+  main{margin:0;padding:12px 10px 50px}
+  .grid{column-gap:8px}.tile{margin-bottom:8px}
+  .page{padding:10px 6px 0}
+  .two{grid-template-columns:1fr}
+  .qrow,.q-head{grid-template-columns:24px 1fr 1fr;row-gap:6px}
+  .qrow .track{grid-column:2/4}
+  .qrow .when{grid-column:2/4;text-align:left}
+  .q-head{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="logo" href="#works">BIRU</a>
+  <button class="burger" onclick="toggleMenu()"><span class="zh">選單</span><span class="en">Menu</span></button>
+</header>
+
+<aside class="side">
+  <a class="logo" href="#works">BIRU<small>比魯 ・ ビル</small></a>
+  <p class="tagline">
+    <span class="zh">厚塗油畫感插畫，色彩豐富偏灰調。<br>原創角色、獸人、二創委託。</span>
+    <span class="en">Painterly illustration with rich, muted color.<br>OCs, furry/anthro & fan art.</span>
+  </p>
+  <div class="status" id="status"><i></i><span id="statusText"></span></div>
+  <div class="status-note" id="statusNote"></div>
+
+  <nav id="nav">
+    <div class="nav-h">WORKS</div>
+    <div id="catNav"></div>
+    <div class="nav-h">COMMISSION</div>
+    <a href="#prices"><span class="zh">價目表</span><span class="en">Prices</span></a>
+    <a href="#terms"><span class="zh">服務條款</span><span class="en">Terms of Service</span></a>
+    <a href="#process"><span class="zh">委託流程</span><span class="en">How to Commission</span></a>
+    <a href="#queue"><span class="zh">排程表</span><span class="en">Queue</span></a>
+  </nav>
+
+  <div class="side-foot">
+    <a class="mail" id="mail"></a>
+    <div class="socials" id="socials"></div>
+    <button class="lang" onclick="toggleLang()">中文 / EN</button>
+  </div>
+</aside>
+
+<main>
+  <!-- 作品 -->
+  <section class="view" id="v-works"><div class="grid" id="grid"></div></section>
+
+  <!-- 價目 -->
+  <section class="view" id="v-prices"><div class="page">
+    <div class="eyebrow">PRICES</div>
+    <h1><span class="zh">價目表</span><span class="en">Prices</span></h1>
+    <p class="lead">
+      <span class="zh">以下為底價，實際金額會依細節與背景複雜度報價。國內轉帳以 NTD 計價，國際委託以 PayPal、USD 計價。</span>
+      <span class="en">Base prices below. Final quotes depend on detail and background complexity. International clients pay via PayPal in USD.</span>
+    </p>
+    <div class="cur-switch"><button data-cur="ntd" class="on">NTD</button><button data-cur="usd">USD</button></div>
+    <div id="priceList"></div>
+    <h2><span class="zh">加購項目</span><span class="en">Add-ons</span><span class="en-sub">EXTRAS</span></h2>
+    <div class="card" id="extras"></div>
+    <p style="margin-top:18px"><a class="btn" href="#process"><span class="zh">看委託流程 →</span><span class="en">How to commission →</span></a></p>
+  </div></section>
+
+  <!-- 條款 -->
+  <section class="view" id="v-terms"><div class="page">
+    <div class="eyebrow">TERMS OF SERVICE</div>
+    <h1><span class="zh">服務條款</span><span class="en">Terms of Service</span></h1>
+    <p class="lead"><span class="zh">下單委託即表示已閱讀並同意以下所有規則。</span><span class="en">By commissioning, you confirm you have read and agreed to all terms below.</span></p>
+
+    <h2><span class="zh">會畫 ／ 不畫</span><span class="en">Will / Won't Draw</span><span class="en-sub">SCOPE</span></h2>
+    <div class="two">
+      <div class="card"><div class="card-h"><span class="zh">我可以畫</span><span class="en">I will draw</span></div>
+        <ul class="list yes">
+          <li><span class="zh">原創角色</span><span class="en">Original characters</span></li>
+          <li><span class="zh">二次創作</span><span class="en">Fan art</span></li>
+          <li><span class="zh">人類</span><span class="en">Humans</span></li>
+          <li><span class="zh">獸人・非人・亞種</span><span class="en">Furry / Non-human / Hybrid</span></li>
+          <li><span class="zh">性暗示</span><span class="en">Suggestive content</span></li>
+        </ul></div>
+      <div class="card"><div class="card-h"><span class="zh">我不畫</span><span class="en">I won't draw</span></div>
+        <ul class="list no">
+          <li>NSFW（R18 & R18G）</li>
+          <li><span class="zh">真人</span><span class="en">Real people</span></li>
+          <li><span class="zh">純文字設定</span><span class="en">Text-only references</span><small><span class="zh">角色立繪除外</span><span class="en">except character design</span></small></li>
+          <li><span class="zh">未經同意使用他人設定</span><span class="en">Others' characters without permission</span></li>
+          <li><span class="zh">大量血腥或恐怖元素</span><span class="en">Extreme gore or horror</span></li>
+          <li><span class="zh">機甲・機械</span><span class="en">Mecha / heavy machinery</span></li>
+        </ul></div>
+    </div>
+    <p style="font-size:13px;color:var(--dim)"><span class="zh">不確定能不能畫？歡迎先來信詢問。</span><span class="en">Not sure? Feel free to ask before commissioning.</span></p>
+
+    <h2><span class="zh">付款與退款</span><span class="en">Payment & Refund</span><span class="en-sub">PAYMENT</span></h2>
+    <div class="card">
+      <p><span class="zh">國內：僅接受轉帳／匯款（中信銀行・NTD）。</span><span class="en">International clients: PayPal only, USD pricing applies.</span></p>
+      <p><span class="zh">委託必須 <b>一次付清</b> 全部款項，付款後才會排入行程。</span><span class="en">Full payment is required <b>upfront</b>; work is scheduled only after payment.</span></p>
+      <p><span class="zh">付款後如需取消，僅退還 <b>30%</b> 款項。</span><span class="en">Cancellations after payment are refunded <b>30%</b> of the total.</span></p>
+    </div>
+
+    <h2><span class="zh">委託取消</span><span class="en">Cancellation</span><span class="en-sub">CANCELLATION</span></h2>
+    <div class="card">
+      <p><span class="zh">第一次確認信寄出後 <b>7 天內</b> 未回覆，委託視為取消。</span><span class="en">No reply within <b>7 days</b> of the first confirmation email means the commission is cancelled.</span></p>
+      <p><span class="zh">若內容超出我的能力所及，我會告知並取消委託。</span><span class="en">If a request is beyond my current abilities, I will let you know and decline it.</span></p>
+    </div>
+
+    <h2><span class="zh">作品使用規範</span><span class="en">Artwork Usage</span><span class="en-sub">USAGE</span></h2>
+    <div class="two">
+      <div class="card"><div class="card-h"><span class="zh">你可以</span><span class="en">You may</span></div>
+        <ul class="list yes">
+          <li><span class="zh">個人非商業用途</span><span class="en">Personal, non-commercial use</span><small><span class="zh">例：印小卡、徽章自用</span><span class="en">e.g. printing cards or badges for yourself</span></small></li>
+          <li><span class="zh">發布到社群，請標註繪師</span><span class="en">Post online with artist credit</span></li>
+        </ul></div>
+      <div class="card"><div class="card-h"><span class="zh">你不可以</span><span class="en">You may not</span></div>
+        <ul class="list no">
+          <li><span class="zh">移除簽名或浮水印</span><span class="en">Remove signature or watermark</span></li>
+          <li><span class="zh">聲稱是自己畫的</span><span class="en">Claim the artwork as your own</span></li>
+          <li><span class="zh">二次編輯、裁切、液化、描圖</span><span class="en">Edit, crop, liquify or trace</span></li>
+          <li><span class="zh">任何商業用途</span><span class="en">Any commercial use</span></li>
+        </ul></div>
+    </div>
+    <div class="card">
+      <p><span class="zh">完成後可能發布於社群或作品集（<b>會標註委託人</b>），公開版本會加上網格浮水印。不希望公開請事先告知。</span><span class="en">Finished work may be posted to my socials or portfolio (<b>always credited</b>) with a grid watermark. Let me know in advance if you prefer it private.</span></p>
+      <p><span class="zh">交付檔案：有浮水印版本，以及高解析度無浮水印（僅小簽名）版本。</span><span class="en">You receive a watermarked file and a full-resolution clean file (small signature only).</span></p>
+      <p><span class="zh">繪師有權因任何理由拒絕委託。</span><span class="en">The artist may decline any request for any reason.</span></p>
+    </div>
+
+    <h2><span class="zh">著作權</span><span class="en">Copyright</span><span class="en-sub">COPYRIGHT</span></h2>
+    <div class="card">
+      <p><span class="zh">繪師保有所有委託作品的 <b>完整著作權</b>。委託者取得的是 <b>個人、非商業使用授權</b>，著作權在任何情況下皆不轉移。超出授權範圍的使用，請事先取得繪師書面同意。</span>
+      <span class="en">The artist retains <b>full copyright</b>. A commission grants a <b>personal, non-commercial license</b>; ownership never transfers. Any use beyond this requires prior written consent.</span></p>
+    </div>
+  </div></section>
+
+  <!-- 流程 -->
+  <section class="view" id="v-process"><div class="page">
+    <div class="eyebrow">HOW TO COMMISSION</div>
+    <h1><span class="zh">委託流程</span><span class="en">How to Commission</span></h1>
+    <p class="lead"><span class="zh">請先閱讀 <a href="#terms">服務條款</a>，再寄信給我。</span><span class="en">Please read the <a href="#terms">Terms of Service</a> first, then send me an email.</span></p>
+
+    <ol class="steps">
+      <li><h4><span class="zh">來信委託</span><span class="en">Send your request</span></h4>
+        <span class="zh">我會回覆確認收到，並和你討論內容與金額。</span><span class="en">I'll reply to confirm and discuss details and pricing.</span></li>
+      <li><h4><span class="zh">付款</span><span class="en">Payment</span></h4>
+        <span class="zh">一次付清後才排入排程，<b>先付款先服務</b>。</span><span class="en">Work is scheduled after full payment. <b>First paid, first served.</b></span></li>
+      <li><h4><span class="zh">草稿確認</span><span class="en">Sketch preview</span></h4>
+        <span class="zh">草稿階段可 <b>免費修改 2 次</b>，之後不接受重大更改。</span><span class="en"><b>Up to 2 free revisions</b> at sketch stage; no major changes afterwards.</span></li>
+      <li><h4><span class="zh">完稿預覽</span><span class="en">Final preview</span></h4>
+        <span class="zh">可提出 <b>最後一次小修改</b>，例如上色錯誤。</span><span class="en">One <b>last minor revision</b>, e.g. coloring errors.</span></li>
+      <li><h4><span class="zh">交付完成</span><span class="en">Delivery</span></h4>
+        <span class="zh">以電子郵件寄送原尺寸 PNG 與浮水印 PNG。</span><span class="en">Full-resolution PNG and watermarked PNG delivered via email.</span></li>
+    </ol>
+
+    <div class="note"><span class="zh">驚喜包除了繪製失誤（例如眼睛顏色、服裝設定錯誤）外，無法修改。</span><span class="en">Surprise Boxes can't be revised except for artist errors (e.g. wrong eye color or outfit).</span></div>
+    <div class="note"><span class="zh">我的用色比較多彩，通常不會完全照角色原色上色，請先參考作品再決定是否委託。</span><span class="en">I use an expressive palette and usually don't replicate original colors exactly. Please check my work before commissioning.</span></div>
+    <div class="note"><span class="zh">交付並獲得你確認（任何形式）後，交易即完成，之後不再接受修改。</span><span class="en">Once delivered and confirmed (in any form), the transaction is final.</span></div>
+
+    <h2><span class="zh">什麼是驚喜包？</span><span class="en">What is a Surprise Box?</span><span class="en-sub">SURPRISE BOX</span></h2>
+    <p><span class="zh">夢想與賭博 ✨ 選一種驚喜包，給我角色外觀和設定，再許幾個願望（也許會成真），然後等圖掉落就好！目前開放：新藝術風、塔羅牌、花與時分、書籤。</span>
+    <span class="en">Dreams and gambling ✨ Pick a Surprise Box, give me your character's look and story, make a wish or two (maybe it'll come true!), then wait for your art to drop. Available: Art Nouveau, Tarot, Floral & Time, Bookmarks.</span></p>
+
+    <h2><span class="zh">不曉得如何開始可以參考：</span><span class="en">Not sure where to start? Try this:</span><span class="en-sub">TEMPLATE</span></h2>
+    <p><a class="btn" id="mailBtn">✉ <span id="mailBtnText"></span></a></p>
+    <div class="card"><button class="copy" data-tpl="t1"><span class="zh">複製</span><span class="en">Copy</span></button>
+      <div class="card-h"><span class="zh">一般委託</span><span class="en">General commission</span></div>
+      <pre class="tpl zh" id="t1-zh">（一些禮貌性的招呼）
+委託內容：塗鴉 - 頭像
+用途：給自己當頭像用
+需求：（對圖的需求）
+參考與角色描述：（描述你想要的樣子，附上角色參考圖）
+其他想說的話：</pre>
+      <pre class="tpl en" id="t1-en">(A friendly greeting)
+Commission type: Doodle - Headshot
+Purpose: Personal profile picture
+Request: (What you'd like in the artwork)
+Character reference & description: (Describe your character, attach refs)
+Anything else:</pre>
+    </div>
+    <div class="card"><button class="copy" data-tpl="t2"><span class="zh">複製</span><span class="en">Copy</span></button>
+      <div class="card-h"><span class="zh">驚喜包</span><span class="en">Surprise Box</span></div>
+      <pre class="tpl zh" id="t2-zh">（一些禮貌性的招呼）
+委託內容：驚喜包 - 塔羅牌
+參考與角色描述：（描述你想要的樣子，附上角色參考圖）
+額外：想多一隻寶可夢！
+許願：（一些願望，也許會成真！）
+其他想說的話：</pre>
+      <pre class="tpl en" id="t2-en">(A friendly greeting)
+Commission type: Surprise Box - Tarot
+Character reference & description: (Describe your character, attach refs)
+Add-on: I'd love a Pokémon in there!
+Wish: (A wish or two, maybe it'll come true!)
+Anything else:</pre>
+    </div>
+  </div></section>
+
+  <!-- 排程 -->
+  <section class="view" id="v-queue"><div class="page">
+    <div class="eyebrow">QUEUE</div>
+    <h1><span class="zh">排程表</span><span class="en">Commission Queue</span></h1>
+    <p class="lead"><span class="zh">依付款順序排入，預計完成時間僅供參考。</span><span class="en">Ordered by payment. Estimated dates are approximate.</span></p>
+    <div class="q-sum" id="qSum"></div>
+    <div class="q-head"><div>#</div><div>CLIENT</div><div>ITEM</div><div>PROGRESS</div><div>ETA</div></div>
+    <div id="qList"></div>
+    <p class="q-msg" id="qMsg"></p>
+  </div></section>
+</main>
+
+<div class="lb" id="lb">
+  <button class="lb-btn lb-close" onclick="closeLB()" aria-label="close">✕</button>
+  <button class="lb-btn lb-prev" onclick="stepLB(-1)" aria-label="previous">‹</button>
+  <img id="lbImg" alt="">
+  <div class="lb-info" id="lbInfo"></div>
+  <button class="lb-btn lb-next" onclick="stepLB(1)" aria-label="next">›</button>
+</div>
+
+<script src="data.js"></script>
+<script>
+let lang = 'zh';
+try { lang = localStorage.getItem('biru-lang') || 'zh'; } catch(e){}
+let cur = 'ntd';
+let shown = [], lbIndex = 0;
+const T = o => o[lang] ?? o.zh;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ── 側欄 ── */
+const STATUS = { open:{zh:'委託開放中',en:'Commissions OPEN'}, waitlist:{zh:'候補中',en:'Waitlist'}, closed:{zh:'暫停接單',en:'Commissions CLOSED'} };
+const ICONS = {
+  Facebook:'<path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v9h4v-9H17l.5-4h-4V8.8c0-.5.3-.8.5-.8z"/>',
+  Instagram:'<path d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm5-8.9a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2zM12 3c-2.4 0-2.7 0-3.7.1C5.2 3.2 3.2 5.2 3.1 8.3 3 9.3 3 9.6 3 12s0 2.7.1 3.7c.1 3.1 2.1 5.1 5.2 5.2 1 .1 1.3.1 3.7.1s2.7 0 3.7-.1c3.1-.1 5.1-2.1 5.2-5.2.1-1 .1-1.3.1-3.7s0-2.7-.1-3.7c-.1-3.1-2.1-5.1-5.2-5.2C14.7 3 14.4 3 12 3zm0 1.6c2.4 0 2.6 0 3.6.1 2.3.1 3.5 1.2 3.6 3.6.1.9.1 1.2.1 3.6s0 2.7-.1 3.6c-.1 2.3-1.2 3.5-3.6 3.6-.9.1-1.2.1-3.6.1s-2.7 0-3.6-.1c-2.4-.1-3.5-1.3-3.6-3.6-.1-.9-.1-1.2-.1-3.6s0-2.6.1-3.6c.1-2.4 1.2-3.5 3.6-3.6.9-.1 1.2-.1 3.6-.1z"/>',
+  X:'<path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/>',
+  Bluesky:'<path d="M5.9 4.3c2.3 1.7 4.8 5.2 5.7 7.1.9-1.9 3.4-5.4 5.7-7.1 1.7-1.2 4.4-2.2 4.4.8 0 .6-.3 5.2-.6 5.9-.8 2.6-3.5 3.3-5.9 2.9 4.2.7 5.3 3.1 3 5.4-4.4 4.5-6.3-1.1-6.8-2.5l-.1-.4-.1.4c-.5 1.4-2.4 7-6.8 2.5-2.3-2.3-1.2-4.7 3-5.4-2.4.4-5.1-.3-5.9-2.9C2.2 10.3 2 5.7 2 5.1c0-3 2.6-2 4-.8z"/>',
+  'Ko-fi':'<path d="M3 6h14.5c2.5 0 4.5 1.9 4.5 4.3s-2 4.3-4.5 4.3H17c-.4 2.4-2.4 4.4-5 4.4H8c-2.8 0-5-2.2-5-5V6zm14 2v4.6h.5c1.3 0 2.4-1 2.4-2.3S18.8 8 17.5 8H17zm-7.5 1.3c-.9-.9-2.6-.6-2.6.9 0 1.4 1.6 2.6 2.6 3.4 1-.8 2.6-2 2.6-3.4 0-1.5-1.7-1.8-2.6-.9z"/>'
+};
+function renderSide(){
+  const st = document.getElementById('status');
+  st.className = 'status ' + SITE.status;
+  document.getElementById('statusText').textContent = T(STATUS[SITE.status] || STATUS.open);
+  document.getElementById('statusNote').textContent = T(SITE.statusNote);
+  const m = document.getElementById('mail');
+  m.href = 'mailto:' + SITE.email; m.textContent = SITE.email;
+  document.getElementById('mailBtn').href = 'mailto:' + SITE.email;
+  document.getElementById('mailBtnText').textContent = SITE.email;
+  document.getElementById('socials').innerHTML = SITE.socials.map(s =>
+    `<a href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(s.name)}" aria-label="${esc(s.name)}"><svg viewBox="0 0 24 24">${ICONS[s.name]||'<circle cx="12" cy="12" r="5"/>'}</svg></a>`).join('');
+  document.getElementById('catNav').innerHTML =
+    `<a href="#works">${lang==='zh'?'全部作品':'All Works'}</a>` +
+    Object.entries(CATEGORIES).map(([k,v]) => `<a href="#works/${k}">${esc(T(v))}</a>`).join('');
+}
+
+/* ── 作品牆 ── */
+function renderGrid(cat){
+  shown = cat ? WORKS.filter(w => w.cat === cat) : WORKS;
+  document.getElementById('grid').innerHTML = shown.map((w,i) => {
+    const thumb = 'thumbs/' + w.file.replace(/\.\w+$/, '.jpg');
+    const cap = [T(CATEGORIES[w.cat]), w.client].filter(Boolean).join('・');
+    return `<button class="tile" onclick="openLB(${i})"><img src="${thumb}" width="${w.w}" height="${w.h}" loading="lazy" alt="${esc(cap)}"><span class="cap">${esc(cap)}</span></button>`;
+  }).join('');
+}
+
+/* ── Lightbox ── */
+function openLB(i){ lbIndex = i; drawLB(); document.getElementById('lb').classList.add('on'); }
+function closeLB(){ document.getElementById('lb').classList.remove('on'); }
+function stepLB(d){ lbIndex = (lbIndex + d + shown.length) % shown.length; drawLB(); }
+function drawLB(){
+  const w = shown[lbIndex];
+  const img = document.getElementById('lbImg');
+  img.src = 'thumbs/' + w.file.replace(/\.\w+$/, '.jpg');
+  const full = new Image(); full.onload = () => { if (shown[lbIndex] === w) img.src = w.file; }; full.src = w.file;
+  const who = w.client ? `<div>${lang==='zh'?'委託人':'Client'}：${esc(w.client)}</div>` : '';
+  document.getElementById('lbInfo').innerHTML =
+    `<div>${esc(T(CATEGORIES[w.cat]))}　${lbIndex+1} / ${shown.length}</div>${who}` +
+    `<div class="tags">${w.tags.map(t => `<span>${esc(lang==='zh'?t[0]:t[1])}</span>`).join('')}</div>`;
+}
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('lb').classList.contains('on')) return;
+  if (e.key === 'Escape') closeLB();
+  if (e.key === 'ArrowLeft') stepLB(-1);
+  if (e.key === 'ArrowRight') stepLB(1);
+});
+document.getElementById('lb').addEventListener('click', e => { if (e.target.id === 'lb') closeLB(); });
+let tx = 0;
+document.getElementById('lb').addEventListener('touchstart', e => tx = e.touches[0].clientX, {passive:true});
+document.getElementById('lb').addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 50) stepLB(d < 0 ? 1 : -1); });
+
+/* ── 價目 ── */
+function money(ntd, usd){ return cur === 'ntd' ? 'NTD ' + ntd.toLocaleString() : 'USD ' + usd; }
+function renderPrices(){
+  document.getElementById('priceList').innerHTML = PRICES.map(p => `
+    <div class="card price-block">
+      <div class="price-head"><h3>${esc(T(p.name))}</h3><span>${esc(T(p.note))}</span></div>
+      ${p.items.map(([n,a,b]) => `<div class="prow"><span>${esc(T(n))}</span><span class="dots"></span><span class="amt">${money(a,b)}</span></div>`).join('')}
+    </div>`).join('');
+  document.getElementById('extras').innerHTML = PRICE_EXTRAS.map(([n,v]) =>
+    `<div class="prow"><span>${esc(T(n))}</span><span class="dots"></span><span class="amt" style="font-family:inherit;font-size:14px">${esc(T(v))}</span></div>`).join('');
+}
+document.querySelectorAll('.cur-switch button').forEach(b => b.onclick = () => {
+  cur = b.dataset.cur;
+  document.querySelectorAll('.cur-switch button').forEach(x => x.classList.toggle('on', x === b));
+  renderPrices();
+});
+
+/* ── 排程 ── */
+const STAGES = [
+  { key:['排隊中','queued','waiting'], zh:'排隊中', en:'Queued' },
+  { key:['草稿','sketch'], zh:'草稿', en:'Sketch' },
+  { key:['上色','線稿','color','coloring','lineart'], zh:'上色', en:'Coloring' },
+  { key:['完成','done','complete','completed'], zh:'完成', en:'Done' },
+];
+function stageIndex(s){ s = String(s||'').trim().toLowerCase(); const i = STAGES.findIndex(st => st.key.some(k => k.toLowerCase() === s)); return i < 0 ? 0 : i; }
+function parseCSV(text){
+  const rows = []; let row = [], f = '', q = false;
+  for (let i = 0; i < text.length; i++){
+    const c = text[i];
+    if (q){ if (c === '"' && text[i+1] === '"'){ f += '"'; i++; } else if (c === '"') q = false; else f += c; }
+    else if (c === '"') q = true;
+    else if (c === ','){ row.push(f); f = ''; }
+    else if (c === '\n' || c === '\r'){ if (c === '\r' && text[i+1] === '\n') i++; row.push(f); rows.push(row); row = []; f = ''; }
+    else f += c;
+  }
+  if (f || row.length){ row.push(f); rows.push(row); }
+  return rows.filter(r => r.some(x => x.trim()));
+}
+let queueRows = null, queueSample = false;
+async function loadQueue(){
+  let text = QUEUE_SAMPLE; queueSample = true;
+  if (SITE.queueCsvUrl){
+    try { const r = await fetch(SITE.queueCsvUrl, {cache:'no-store'}); if (r.ok){ text = await r.text(); queueSample = false; } } catch(e){}
+  }
+  queueRows = parseCSV(text).slice(1).map(r => ({ who:(r[0]||'').trim(), what:(r[1]||'').trim(), stage:stageIndex(r[2]), eta:(r[3]||'').trim() }));
+  renderQueue();
+}
+function renderQueue(){
+  if (!queueRows) return;
+  const active = queueRows.filter(r => r.stage < 3), done = queueRows.filter(r => r.stage === 3);
+  const working = active.filter(r => r.stage > 0).length;
+  document.getElementById('qSum').innerHTML =
+    `<div><b>${working}</b>${lang==='zh'?'進行中':'in progress'}</div>` +
+    `<div><b>${active.length - working}</b>${lang==='zh'?'排隊中':'queued'}</div>` +
+    `<div><b>${done.length}</b>${lang==='zh'?'已完成':'done'}</div>`;
+  document.getElementById('qList').innerHTML = [...active, ...done].map((r,i) => {
+    const bars = STAGES.map((_,k) => `<i class="${k < r.stage ? 'on' : k === r.stage ? (r.stage===3?'on':'now') : ''}"></i>`).join('');
+    const who = r.who || (lang==='zh'?'匿名':'Anonymous');
+    return `<div class="qrow ${r.stage===3?'done':''}"><div class="no">${String(i+1).padStart(2,'0')}</div>
+      <div class="who">${esc(who)}</div><div class="what">${esc(r.what)}</div>
+      <div class="track">${bars}<span>${T(STAGES[r.stage])}</span></div><div class="when">${esc(r.eta)}</div></div>`;
+  }).join('');
+  document.getElementById('qMsg').textContent = queueSample
+    ? (lang==='zh' ? '※ 目前顯示的是範例資料。' : '※ Showing sample data.') : '';
+}
+
+/* ── 複製範本 ── */
+document.querySelectorAll('.copy').forEach(b => b.onclick = () => {
+  const t = document.getElementById(b.dataset.tpl + '-' + lang).textContent;
+  navigator.clipboard.writeText(t).then(() => { const o = b.innerHTML; b.textContent = lang==='zh'?'已複製':'Copied'; setTimeout(() => b.innerHTML = o, 1400); });
+});
+
+/* ── 路由 ── */
+function route(){
+  const h = location.hash.replace('#','') || 'works';
+  const [view, sub] = h.split('/');
+  const id = ['works','prices','terms','process','queue'].includes(view) ? view : 'works';
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + id));
+  if (id === 'works') renderGrid(CATEGORIES[sub] ? sub : null);
+  if (id === 'queue' && !queueRows) loadQueue();
+  const key = '#' + (id === 'works' && CATEGORIES[sub] ? 'works/' + sub : id);
+  document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === key));
+  document.body.classList.remove('menu');
+  window.scrollTo(0, 0);
+}
+function toggleMenu(){ document.body.classList.toggle('menu'); }
+function toggleLang(){
+  lang = lang === 'zh' ? 'en' : 'zh';
+  try { localStorage.setItem('biru-lang', lang); } catch(e){}
+  applyLang();
+}
+function applyLang(){
+  document.body.classList.toggle('en', lang === 'en');
+  document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : 'en';
+  if (lang === 'en' && cur === 'ntd') document.querySelector('[data-cur=usd]').click();
+  if (lang === 'zh' && cur === 'usd') document.querySelector('[data-cur=ntd]').click();
+  renderSide(); renderPrices(); renderQueue(); route();
+}
+window.addEventListener('hashchange', route);
+applyLang();
+</script>
+</body>
+</html>
