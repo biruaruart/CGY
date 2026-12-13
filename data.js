@@ -47,6 +47,7 @@ const WORKS = [
   { file: "ill_07.png", cat: "illustration", w: 720, h: 405, client: "雷奧", tags: [["全身", "Full-body"], ["自由發揮", "Artist Freedom"], ["精緻背景", "Complex Backgrounds"], ["委託", "Commission"]] },
   { file: "ill_08.png", cat: "illustration", w: 720, h: 1195, client: "OrrSchak", tags: [["全身", "Full-body"], ["自由發揮", "Artist Freedom"], ["精緻背景", "Complex Backgrounds"], ["委託", "Commission"]] },
   { file: "ill_09.png", cat: "illustration", w: 675, h: 1200, client: "穀雜", tags: [["全身", "Full-body"], ["自由發揮", "Artist Freedom"], ["精緻背景", "Complex Backgrounds"], ["委託", "Commission"]] },
+  { file: 'ill_10.jpg', cat: 'illustration', client: '櫻犬', tags: [['全身', 'Full-body'], ["自由發揮", "Artist Freedom"], ["精緻背景", "Complex Backgrounds"], ["委託", "Commission"]] },
    
 
   // ── 小品委託 ──
