@@ -483,11 +483,24 @@ function parseCSV(text){
   if (f || row.length){ row.push(f); rows.push(row); }
   return rows.filter(r => r.some(x => x.trim()));
 }
-let queueRows = null, queueSample = false;
+let queueRows = null, queueSample = false, queueError = '';
 async function loadQueue(){
   let text = QUEUE_SAMPLE; queueSample = true;
-  if (SITE.queueCsvUrl){
-    try { const r = await fetch(SITE.queueCsvUrl, {cache:'no-store'}); if (r.ok){ text = await r.text(); queueSample = false; } } catch(e){}
+  let url = (SITE.queueCsvUrl || '').trim();
+  // 貼的是一般分享連結（/edit）時，自動換成 CSV 格式
+  const m = url.match(/docs\.google\.com\/spreadsheets\/d\/([\w-]{20,})/);
+  if (m && !/\/d\/e\//.test(url)){
+    const gid = (url.match(/[#&?]gid=(\d+)/) || [])[1];
+    url = `https://docs.google.com/spreadsheets/d/${m[1]}/gviz/tq?tqx=out:csv${gid ? '&gid=' + gid : ''}`;
+  }
+  queueError = '';
+  if (url){
+    try {
+      const r = await fetch(url, {cache:'no-store'});
+      const t = r.ok ? await r.text() : '';
+      if (t && !/^\s*</.test(t)) { text = t; queueSample = false; }
+      else queueError = lang==='zh' ? '排程表讀取失敗，請確認試算表已「發布到網路」或開放「知道連結的任何人可檢視」。' : 'Could not load the queue sheet.';
+    } catch(e){ queueError = lang==='zh' ? '排程表讀取失敗。' : 'Could not load the queue sheet.'; }
   }
   queueRows = parseCSV(text).slice(1).map(r => ({ who:(r[0]||'').trim(), what:(r[1]||'').trim(), stage:stageIndex(r[2]), eta:(r[3]||'').trim() }));
   renderQueue();
@@ -507,8 +520,8 @@ function renderQueue(){
       <div class="who">${esc(who)}</div><div class="what">${esc(r.what)}</div>
       <div class="track">${bars}<span>${T(STAGES[r.stage])}</span></div><div class="when">${esc(r.eta)}</div></div>`;
   }).join('');
-  document.getElementById('qMsg').textContent = queueSample
-    ? (lang==='zh' ? '※ 目前顯示的是範例資料。' : '※ Showing sample data.') : '';
+  document.getElementById('qMsg').textContent = queueError || (queueSample
+    ? (lang==='zh' ? '※ 目前顯示的是範例資料。' : '※ Showing sample data.') : '');
 }
 
 /* ── 複製範本 ── */
