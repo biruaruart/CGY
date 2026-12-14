@@ -128,12 +128,10 @@ const PRICES = [
     ],
   },
   {
-    name: { zh: 'Q版插畫', en: 'Chibi' },
-    note: { zh: '三頭身 Q 版', en: '3-heads-tall chibi' },
+    name: { zh: 'Q版角色卡', en: 'Chibi Card' },
+    note: { zh: '2.5 頭身全身，含卡片框與最多 3 個小圖示（職業、種族等）', en: 'Full-body chibi in a card frame with up to 3 small icons (job, race, etc.)' },
     items: [
-      [{ zh: '頭像', en: 'Headshot' }, 600, 25],
-      [{ zh: '半身', en: 'Half-body' }, 1000, 45],
-      [{ zh: '全身', en: 'Full-body' }, 1500, 65],
+      [{ zh: 'Q版角色卡', en: 'Chibi Card' }, 1200, 48],
     ],
   },
    {
