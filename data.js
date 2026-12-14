@@ -129,7 +129,7 @@ const PRICES = [
   },
   {
     name: { zh: 'Q版角色卡', en: 'Chibi Card' },
-    note: { zh: '2.5 頭身全身，含卡片框與最多 3 個小圖示（職業、種族等）', en: 'Full-body chibi in a card frame with up to 3 small icons (job, race, etc.)' },
+    note: { zh: '2.5 頭身全身，含卡框與最多 3 個小圖示 (可自訂）', en: 'Full-body chibi in a card frame with up to 3 small icons (job, race, etc.)' },
     items: [
       [{ zh: 'Q版角色卡', en: 'Chibi Card' }, 1200, 48],
     ],
