@@ -136,11 +136,13 @@ const PRICES = [
       [{ zh: '全身', en: 'Full-body' }, 1500, 65],
     ],
   },
-  {
+   {
     name: { zh: '角色立繪', en: 'Reference Sheet' },
-    note: { zh: '需提供外觀設定與參考圖，不接純文字設計', en: 'Visual references required, no text-only designs' },
+    note: { zh: '需提供外觀設定與參考圖，不接純文字設計。DND / COC / 一般角色皆可', en: 'Visual references required, no text-only designs. DND / COC / general OCs welcome' },
     items: [
-      [{ zh: 'DND / COC / 一般立繪（正背面、表情×3、胸像、色票）', en: 'General ref sheet (front/back, 3 expressions, bust, palette)' }, 6500, 280],
+      [{ zh: '基本立繪（正背面全身、色票、簡單標註）', en: 'Basic (front/back full-body, palette, simple notes)' }, 5000, 200],
+      [{ zh: '標準立繪（基本＋表情×3、胸像）', en: 'Standard (Basic + 3 expressions, bust)' }, 6500, 280],
+      [{ zh: '完整設定稿（標準＋情境插畫、隨身物品、細節標註）起', en: 'Full Design Sheet (Standard + scene illust, items, detailed notes) from' }, 10000, 400],
     ],
   },
 ];
