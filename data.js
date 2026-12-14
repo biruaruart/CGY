@@ -79,7 +79,7 @@ const WORKS = [
   // ── 其他項目 ──
   { file: "charaD_01.jpg", cat: "others", w: 720, h: 432, client: "", tags: [["角色立繪", "Character Ref sheet"], ["自由發揮", "Artist Freedom"], ["設定包", "Settings Pkg"], ["無償", "Probono"]] },
   { file: "chibi_01.jpg", cat: "others", w: 391, h: 540, client: "", tags: [["Q版雙人", "Chibi 2-chars"], ["自由發揮", "Artist Freedom"], ["FF14", "FF14"], ["二創", "Fan art"]] },
-  { file: "chibi_03.jpg", cat: "others", w: 600, h: 800, client: "", tags: [["Q版單人", "Chibi 1-char"], ["自由發揮", "Artist Freedom"], ["進巨", "SnK"], ["二創", "Fan art"]] },
+  { file: "chibi_03.jpg", cat: "others", w: 600, h: 800, client: "", tags: [["Q版角色卡", "Chibi Card"], ["自由發揮", "Artist Freedom"], ["進巨", "SnK"], ["二創", "Fan art"]] },
   { file: "chibi_04.jpg", cat: "others", w: 600, h: 536, client: "", tags: [["Q版雙人", "Chibi 2-chars"], ["自由發揮", "Artist Freedom"], ["寶可夢", "Pokémon"], ["二創", "Fan art"]] },
   { file: "chibi_05.jpg", cat: "others", w: 720, h: 514, client: "文文", tags: [["Q版雙人", "Chibi 2-chars"], ["委託", "Commission"]] },
   { file: "chibi_06.jpg", cat: "others", w: 720, h: 445, client: "文文", tags: [["Q版雙人", "Chibi 2-chars"], ["委託", "Commission"]] },
