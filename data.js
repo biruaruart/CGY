@@ -5,7 +5,7 @@
 const SITE = {
   // 委託狀態：'open' 開放中 / 'waitlist' 候補中 / 'closed' 暫停
   status: 'open',
-  statusNote: { zh: '目前接受來信排單', en: 'Accepting requests via email' },
+  statusNote: { zh: '目前接受來信來訊排單', en: 'Accepting requests via email' },
 
   email: 'biruaruart@gmail.com',
 
